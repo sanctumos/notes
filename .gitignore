@@ -1,0 +1,13 @@
+/vendor/
+/.venv/
+/.phpunit.cache/
+/.pytest_cache/
+/.coverage
+/db/*.db
+/db/*.db-shm
+/db/*.db-wal
+/public/uploads/note-assets/*
+!/public/uploads/note-assets/.gitkeep
+/tools/design-smoke/out/
+*.bak
+.DS_Store
