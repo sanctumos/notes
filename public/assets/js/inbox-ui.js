@@ -162,6 +162,8 @@ function initInbox() {
       $$('[data-bulk-msg]', bar).forEach((m) => { m.hidden = m.dataset.bulkMsg !== step; });
       const selecting = step === 'select' || step === 'confirm';
       $$('[data-bulk-check-wrap]', page).forEach((w) => { w.hidden = !selecting; });
+      const idleRow = $('#inbox-bulk-idle-row');
+      if (idleRow) { idleRow.hidden = step !== 'idle'; }
       btnStart.hidden = step !== 'idle';
       btnAll.hidden = step !== 'select';
       btnReview.hidden = step !== 'select';
@@ -324,7 +326,8 @@ function initAgents() {
         });
         const box = $(`[data-minted-box="${aid}"]`, page);
         const inp = $(`[data-minted-value="${aid}"]`, page);
-        if (inp) { inp.value = d.api_key || ''; }
+        const rawKey = d.api_key && typeof d.api_key === 'object' ? d.api_key.api_key : d.api_key;
+        if (inp) { inp.value = rawKey || ''; }
         if (box) { box.hidden = false; }
         form.reset();
         toast('API key minted.');
@@ -344,7 +347,7 @@ function initImportExport() {
     btn.disabled = true;
     try {
       const d = await apiFetch('/api/import-markdown.php', { method: 'POST', formData: fd });
-      const created = d.imported ?? d.created_count ?? (d.notes ? d.notes.length : 0);
+      const created = (d.result && d.result.imported_count) ?? d.imported ?? d.created_count ?? (d.notes ? d.notes.length : 0);
       if (out) {
         out.textContent = `Import complete: ${created} note(s) imported.`;
         out.hidden = false;

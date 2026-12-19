@@ -66,6 +66,9 @@ final class DailyApiTest extends TestCase
                 $this->alice = $key;
             } else {
                 $this->bot = $key;
+                $this->client()->post('/api/set-agent-policy.php', ['json' => [
+                    'agent_user_id' => $uid, 'level' => 'append_and_create',
+                ], 'headers' => ['X-API-Key' => $this->admin]]);
             }
         }
     }

@@ -11,3 +11,4 @@
 /tools/design-smoke/out/
 *.bak
 .DS_Store
+/build/

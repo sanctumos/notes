@@ -93,16 +93,18 @@ notesRenderHeader('Inbox', 'inbox', $user, [
 
   <?php if ($tab === 'captures'): ?>
     <?php if ($captures !== []): ?>
-      <!-- Two-step Bulk Dismiss bar (CAPTURE cards only; NO bulk accept) -->
+      <!-- Two-step Bulk Dismiss trigger + bar (CAPTURE cards only; NO bulk accept) -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3" id="inbox-bulk-idle-row">
+        <span class="note-muted small">Dismiss noisy captures in bulk — accepts are always one-by-one.</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-bulk-start">Select to dismiss</button>
+      </div>
       <div class="note-bulk-bar mb-3" id="inbox-bulk-bar" data-step="idle">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
           <div class="d-flex align-items-center gap-2">
-            <span class="note-muted small" data-bulk-msg="idle">Dismiss noisy captures in bulk — accepts are always one-by-one.</span>
             <span class="small fw-semibold" data-bulk-msg="select" hidden><span id="bulk-selected-count">0</span> capture(s) selected</span>
             <span class="small fw-semibold" data-bulk-msg="confirm" hidden>Dismiss <span id="bulk-confirm-count">0</span> selected capture(s)? They move to Resolved.</span>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-bulk-start">Select to dismiss</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-bulk-all" hidden>Select all</button>
             <button type="button" class="btn btn-sm btn-outline-danger" id="btn-bulk-review" hidden disabled>Dismiss selected…</button>
             <button type="button" class="btn btn-sm btn-danger" id="btn-bulk-confirm" hidden>Confirm dismiss</button>

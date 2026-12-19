@@ -300,9 +300,9 @@ notesRenderHeader('Notes', 'notes', $user, [
     <div class="note-list__header">
       <button type="button" class="btn btn-sm btn-outline-secondary d-none d-md-inline-flex" id="btn-toggle-rail" title="Toggle sidebar ([)" aria-label="Toggle sidebar">☰</button>
       <label class="visually-hidden" for="note-list-filter">Filter notes</label>
-      <input type="search" class="form-control form-control-sm note-list__filter" id="note-list-filter"
+      <input type="search" class="form-control form-control-sm note-list__filter" id="note-list-filter" style="min-width:0"
              placeholder="Filter… (⌘K)" value="<?= notesE($filterQ) ?>">
-      <a class="btn btn-sm btn-primary" href="<?= notesE($baseQuery(['new' => '1', 'pane' => 'editor', 'mode' => 'write'])) ?>" id="btn-new-note" title="New note">+ New</a>
+      <a class="btn btn-sm btn-primary text-nowrap flex-shrink-0" href="<?= notesE($baseQuery(['new' => '1', 'pane' => 'editor', 'mode' => 'write'])) ?>" id="btn-new-note" title="New note">+ New</a>
     </div>
     <div id="note-list-rows">
       <?php if ($notes === []): ?>

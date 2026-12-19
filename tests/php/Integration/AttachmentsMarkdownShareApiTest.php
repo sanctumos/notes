@@ -20,6 +20,7 @@ final class AttachmentsMarkdownShareApiTest extends TestCase
     private string $admin = '';
     private string $alice = '';
     private string $bot = '';
+    private int $botId = 0;
 
     protected function setUp(): void
     {
@@ -71,6 +72,7 @@ final class AttachmentsMarkdownShareApiTest extends TestCase
                 $this->alice = $key;
             } else {
                 $this->bot = $key;
+                $this->botId = (int)$uid;
             }
         }
     }
@@ -229,6 +231,9 @@ final class AttachmentsMarkdownShareApiTest extends TestCase
 
     public function testAgentCannotShareWithoutPolicy(): void
     {
+        $this->post('set-agent-policy', [
+            'agent_user_id' => $this->botId, 'level' => 'append_and_create', 'allow_public_share' => false,
+        ], $this->admin);
         $note = $this->mkNote([], $this->bot);
         [$s, $b] = $this->post('share-note', ['note_id' => $note['id']], $this->bot);
         $this->assertSame(403, $s);
