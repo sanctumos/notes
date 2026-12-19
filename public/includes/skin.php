@@ -351,7 +351,7 @@ function notesSkinContrastRows(array $t): array
 }
 
 /**
- * Contrast audit across every skin (and `/share.php` tokens when `share.css` exists).
+ * Contrast audit across every skin (and `/share.php` tokens when `share-public.css` exists).
  * Returns the failing rows only; an empty array means every pair passes (§13.4).
  *
  * @return list<array{skin:string,pair:string,ratio:float,min:float}>
@@ -372,7 +372,7 @@ function notesContrastAuditFailures(?string $skinDir = null, ?string $shareCss =
             }
         }
     }
-    $shareCss = $shareCss ?? dirname(__DIR__) . '/assets/share.css';
+    $shareCss = $shareCss ?? dirname(__DIR__) . '/assets/css/share-public.css';
     if (is_file($shareCss)) {
         $s = notesParseCssTokens((string)file_get_contents($shareCss), 'share');
         $pairs = [

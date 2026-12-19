@@ -160,7 +160,7 @@ Deliveries (`tools/dispatch-outbox.php`) carry `X-Notes-Event`, `X-Notes-Timesta
 | `revoke-share.php` | POST | `note_id` | `{share: {note_id, revoked}}` |
 | `list-shares.php` | GET | — | `{shares}` |
 
-The public page for a share token is `share.php?token=…` (locked UX decision #5: neutral typography, clean `404` for revoked/expired tokens); it ships with the UI slice, the API above is what creates and revokes the tokens.
+The public page for a share token is `share.php?token=…` (locked UX decision #5: neutral typography, optional `&format=md` download when `share_allow_md=1`, clean `404` for revoked/expired tokens); the API above creates and revokes the tokens.
 
 ## Companion pull bridge — `/companion-bridge/api/v1/`
 
