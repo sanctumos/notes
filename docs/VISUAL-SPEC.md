@@ -109,7 +109,7 @@ The bubble can therefore never cover **Save**, **Merge Diff**, **Restore** or a 
 ```
 
 - Exactly **3 items + Settings**, in this order. Settings is right-aligned. There is **no `Today` item** in the top nav (A1).
-- **Inbox badge:** a `badge rounded-pill.note-nav-badge` with the pending count, polled every 60s from `GET /api/inbox/count` (`{"pending":n,"captures":c,"edits":e}`). It is hidden at 0 and never renders "0". It uses `--note-accent` / `--note-on-accent`.
+- **Inbox badge:** a `badge rounded-pill.note-nav-badge` with the pending count, polled every 60s from `GET /api/inbox-count.php` (`{"pending":n,"captures":c,"edits":e}`). It is hidden at 0 and never renders "0". It uses `--note-accent` / `--note-on-accent`.
 - `Notes` is active on `index.php` **and** `daily.php`.
 - **Below 768px** the top navbar shrinks to a 48px header (brand glyph and page title, no nav items, no hamburger). Navigation moves to the bottom bar's `Menu` sheet (§4.3).
 
@@ -337,7 +337,7 @@ step=confirm    ┃ Dismiss 3 captures? They move to Dismissed.     [ Cancel ]  
 - `#inbox-bulk-bar` is a sticky bar at the bottom of the list (above the mobile bottom bar). `data-step="idle"` hides it.
 - **Step 1, select:** checking any **capture** checkbox sets `step=selected`. A `Select all captures on this page` checkbox sits in the list header. It is visible only when ≥ 2 captures are shown, and it never selects edit cards (they have no checkbox).
 - **Step 2, confirm:** `Dismiss N…` swaps the bar **in place** to `step=confirm`, and focus moves to **Cancel**. Only `Confirm dismiss` (`btn-danger` in `--note-danger`) sends the request. `Esc` or `Cancel` returns to `step=selected`.
-- **Request:** `POST /api/inbox/dismiss` with `{"ids":[…]}` (max 100). The server MUST reject the **whole** request with `422 bulk_capture_only` if any id is not a pending `capture`. Success shows one Undo toast ("3 captures dismissed · Undo").
+- **Request:** `POST /api/bulk-dismiss-captures.php` with `{"ids":[…]}` (max 100). The server MUST reject the **whole** request with `422 bulk_capture_only` if any id is not a pending `capture`. Success shows one Undo toast ("3 captures dismissed · Undo").
 - **MUST NOT exist:** a single-click bulk button, `Accept all`, `Merge all`, `Append all`, multi-select keyboard chords, or any endpoint that accepts, appends or merges more than one proposal per request.
 
 ### 6.5 Diff block (`.note-diff`)
@@ -411,17 +411,18 @@ The companion tab is the companion chat (§12).
 
 ## 8. Agents & Policies (`/admin/agents.php`, P5-3)
 
-There is one row per agent account. Each row has an `Active` switch, the agent name and last activity, and a **4-segment control** (`btn-group` of radios) bound 1:1 to `agent_policies.agent_policy`. The sentence under the control restates the selected level verbatim.
+There is one row per agent account. Each row has an `Active` switch, the agent name and last activity, and a **5-segment control** (`btn-group` of radios) bound 1:1 to `agent_policies.level`. The sentence under the control restates the selected level verbatim.
 
 | Enum value (API / DB) | UI label | Sentence (verbatim) |
 |---|---|---|
-| `read_only` | **Read Only** | "Can search and read notes in scope; cannot submit anything." |
+| `search_snippets_only` | **Snippets Only** | "Can run full-text search and see titles, tags, and short snippets; never sees full note bodies." |
+| `read_full` | **Read Full** | "Can search and read full notes, backlinks, and revision history in scope; cannot submit or edit anything." |
 | `inbox_capture` *(default)* | **Capture & Propose** | "Can search, read, and send captures and suggested edits to your Inbox; never changes a note on its own." |
-| `append_direct` | **Append Direct** | "Can append to Today and to notes in scope without asking; never rewrites existing lines. Every append is versioned." |
-| `full_edit` | **Full Edit** | "Can create and edit notes in scope directly; every change is versioned in History and audit-logged." |
+| `append_and_create` | **Create & Append** | "Can create notes and append to Today or notes in scope without asking; overwrites and deletes still go to Inbox." |
+| `full_manage` | **Full Manage** | "Can create, edit, and organize notes in scope directly; every change is versioned in History and audit-logged." |
 
-- **Every new agent defaults to `inbox_capture`** (A3), both in the DB default and in the pre-selected segment. P1 schema MUST use these exact four values. Disabling an agent is the `Active` switch, not a policy level.
-- Choosing `append_direct` or `full_edit` the first time shows a confirm modal: "This agent will change your notes without asking. Every change stays in History."
+- **Every new agent defaults to `inbox_capture`** (A3), both in the DB default and in the pre-selected segment. P1 schema (`agent_policies.level`) uses these exact five values. Disabling an agent is the `Active` switch, not a policy level.
+- Choosing `append_and_create` or `full_manage` the first time shows a confirm modal: "This agent will change your notes without asking. Every change stays in History."
 - **Scope** (behind `Scope ▾`): notebooks (multi-select; empty means all), plus `Allowed proposal types` checkboxes (`capture`, `append`, `patch`, `summarize`). Saving is explicit (`[Save policy]`) and audit-logged. There is no autosave.
 - Below 768px the control renders as a vertical radio list with the same labels and sentences.
 
@@ -443,7 +444,7 @@ The tab bar is described in §1. Each tab has one primary `[Save]` button, or no
 ## 10. Components shared across pages
 
 - **Undo toast:** bottom-left, 8s, one at a time (a newer toast replaces the old one). `aria-live="polite"`.
-- **Confirm modals:** used only for destructive or irreversible actions: `Delete forever`, `Revoke` share link, first-time `append_direct` / `full_edit`. Bulk Dismiss confirms **in its bar**, not in a modal (§6.4).
+- **Confirm modals:** used only for destructive or irreversible actions: `Delete forever`, `Revoke` share link, first-time `append_and_create` / `full_manage`. Bulk Dismiss confirms **in its bar**, not in a modal (§6.4).
 - **Buttons:** at most one `btn-primary` per card, drawer pane or page header.
 
 ---
@@ -654,10 +655,10 @@ Force-directed graph canvas · `Split` / side-by-side editor · a fourth drawer 
 - [ ] The editor offers only `Write | Preview`. The status line reads exactly `N backlinks · M words`.
 - [ ] At `≥ 1200px` the panes measure 220 / 280 / editor, and the writing column is ≤ 68ch. Below 768px it is one pane plus the `< · Search · + · Today · Menu` bar.
 - [ ] 0px horizontal overflow at 390×844 and 1280×800 on every route, in every skin, with the drawer open and closed (§3.1).
-- [ ] Only `capture` cards have checkboxes. Bulk Dismiss is `select → confirm`. `POST /api/inbox/dismiss` returns 422 for any non-capture id. No bulk accept, append or merge UI or endpoint exists.
+- [ ] Only `capture` cards have checkboxes. Bulk Dismiss is `select → confirm`. `POST /api/bulk-dismiss-captures.php` returns 422 for any non-capture id. No bulk accept, append or merge UI or endpoint exists.
 - [ ] Capture and edit cards differ by rail style (dotted vs solid), checkbox, type label and actions, not by color alone. Diff lines carry `+`/`−` glyphs and rails.
 - [ ] Provenance chips use the §6.6 mapping and appear on Inbox cards and History entries only.
-- [ ] Agents writes exactly `read_only | inbox_capture | append_direct | full_edit`, with the §8 labels and sentences verbatim. New agents default to `inbox_capture`.
+- [ ] Agents writes exactly `search_snippets_only | read_full | inbox_capture | append_and_create | full_manage`, with the §8 labels and sentences verbatim. New agents default to `inbox_capture`.
 - [ ] `/share.php` has no `data-skin-comp`, no skin CSS, no fonts and no bubble. `--share-accent` defaults to `#0047ff`, and saves below 4.5:1 are rejected. `&format=md` serves `text/markdown`. Unknown, revoked and expired tokens give identical 404s. Print CSS hides the chrome.
 - [ ] The companion label comes from `NOTES_COMPANION_NAME` (default `Archivist` → `Ask Archivist`).
 - [ ] The contrast script passes every §13.4 row for all 4 skins and `/share.php`.
