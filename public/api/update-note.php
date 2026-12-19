@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../includes/api_auth.php';
 require_once __DIR__ . '/../includes/notes.php';
+require_once __DIR__ . '/../includes/links_tags.php';
+require_once __DIR__ . '/../includes/outbox.php';
+require_once __DIR__ . '/../includes/agent_policies.php';
 notesSendSecurityHeaders(true);
 
 try {
@@ -8,7 +11,9 @@ try {
     $user = notesRequireApiAuth();
     $in = notesRequestInput();
     $id = (int)($in['id'] ?? 0);
-    notesRequireNoteAccess($user, $id);
+    $existing = notesRequireNoteAccess($user, $id);
+    $db = notesGetDb();
+    notesRequireAgentAction($db, $user, 'update_note', $existing['notebook_id'] ?? null);
     $expected = null;
     if (isset($in['expected_version']) && $in['expected_version'] !== '') {
         if (!is_numeric($in['expected_version']) || (int)$in['expected_version'] < 1) {
@@ -18,6 +23,7 @@ try {
     }
     if (isset($in['notebook_id']) && $in['notebook_id'] !== '') {
         notesRequireNotebookAccess($user, (int)$in['notebook_id']);
+        notesRequireAgentAction($db, $user, 'update_note', (int)$in['notebook_id']);
     }
     if (isset($in['source_type']) && $in['source_type'] !== '') {
         $in['source_type'] = notesResolveSourceType($user, $in['source_type']);

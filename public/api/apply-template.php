@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../includes/api_auth.php';
 require_once __DIR__ . '/../includes/daily.php';
 require_once __DIR__ . '/../includes/templates.php';
+require_once __DIR__ . '/../includes/links_tags.php';
+require_once __DIR__ . '/../includes/outbox.php';
+require_once __DIR__ . '/../includes/agent_policies.php';
 notesSendSecurityHeaders(true);
 
 try {
@@ -27,6 +30,7 @@ try {
             $data['notebook_id'] = $nb['id'];
         }
     }
+    notesRequireAgentAction($db, $user, 'create_note', $data['notebook_id'] ?? null);
     notesApiSuccess(['note' => notesCreateNote($data, $user['id'], $db), 'template_id' => $t['id']], [], 201);
 } catch (Throwable $e) {
     notesApiHandleException($e);
