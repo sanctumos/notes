@@ -1,0 +1,448 @@
+/* Sanctum Notes - public share page (/share.php). Contract: docs/VISUAL-SPEC.md §11.
+ * Neutral by design: never the admin skin, no web fonts, no CDN. Only --share-* tokens below.
+ * Contrast (WCAG 2.x): text/surface 18.47, text/bg 17.23, text/code-bg 16.78, muted/surface 6.00,
+ * muted/bg 5.59, accent(#0047ff)/surface 6.28, accent/bg 5.86. --share-accent is validated >= 4.5:1
+ * against #ffffff server-side and set on <html style="--share-accent:…">. */
+
+:root {
+  --share-accent: #0047ff;
+  --share-bg: #f6f7f9;
+  --share-surface: #ffffff;
+  --share-text: #111418;
+  --share-muted: #5b6470;
+  --share-border: #e3e6ea;
+  --share-code-bg: #f3f4f6;
+  --share-radius: 12px;
+  --share-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --share-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --share-pad: clamp(20px, 5vw, 56px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body.share-page {
+  margin: 0;
+  background: var(--share-bg);
+  color: var(--share-text);
+  font-family: var(--share-font);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.share-shell {
+  padding: clamp(12px, 4vw, 48px) clamp(10px, 3vw, 24px) clamp(32px, 8vw, 96px);
+}
+
+.share-card {
+  /* content-box: the measure itself is 68ch, padding sits outside it */
+  box-sizing: content-box;
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: var(--share-pad);
+  background: var(--share-surface);
+  border: 1px solid var(--share-border);
+  border-radius: var(--share-radius);
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.share-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--share-border);
+}
+
+.share-title {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.share-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  color: var(--share-muted);
+  font-size: .875rem;
+}
+
+.share-copy {
+  appearance: none;
+  margin: 0;
+  padding: .125rem .625rem;
+  border: 1px solid var(--share-muted);
+  border-radius: 999px;
+  background: var(--share-surface);
+  color: var(--share-text);
+  font: inherit;
+  font-size: .8125rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.share-copy:hover {
+  border-color: var(--share-accent);
+  color: var(--share-accent);
+}
+
+.share-copy[hidden] {
+  display: none;
+}
+
+.share-copy-status:empty {
+  display: none;
+}
+
+.share-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin: .625rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--share-muted);
+  font-size: .875rem;
+}
+
+.share-message {
+  margin: 0;
+  color: var(--share-muted);
+}
+
+/* ---------------------------------------------------------------- prose */
+
+.share-prose {
+  min-width: 0;
+}
+
+.share-prose > :first-child {
+  margin-top: 0;
+}
+
+.share-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.share-prose p,
+.share-prose ul,
+.share-prose ol,
+.share-prose blockquote,
+.share-prose pre,
+.share-prose .md-table-wrap,
+.share-prose hr {
+  margin: 0 0 1.15em;
+}
+
+.share-prose h1,
+.share-prose h2,
+.share-prose h3,
+.share-prose h4,
+.share-prose h5,
+.share-prose h6 {
+  margin: 1.8em 0 .55em;
+  line-height: 1.25;
+  font-weight: 700;
+  scroll-margin-top: 1rem;
+}
+
+.share-prose h1 { font-size: 1.75rem; }
+.share-prose h2 { font-size: 1.4rem; }
+.share-prose h3 { font-size: 1.2rem; }
+.share-prose h4 { font-size: 1.05rem; }
+.share-prose h5,
+.share-prose h6 { font-size: 1rem; color: var(--share-muted); }
+
+.share-prose a {
+  color: var(--share-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+
+.share-prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.share-page :focus-visible {
+  outline: 2px solid var(--share-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.share-prose strong { font-weight: 700; }
+.share-prose del { color: var(--share-muted); }
+
+.share-prose ul,
+.share-prose ol {
+  padding-left: 1.5em;
+}
+
+.share-prose li + li,
+.share-prose li > ul,
+.share-prose li > ol {
+  margin-top: .25em;
+}
+
+.share-prose li > ul,
+.share-prose li > ol {
+  margin-bottom: 0;
+}
+
+/* Task items hang their checkbox in the bullet gutter, so mixed task / plain items stay aligned. */
+.share-prose .task-list-item {
+  list-style: none;
+}
+
+.share-prose .task-list-item-checkbox {
+  width: 1em;
+  height: 1em;
+  margin: 0 .45em 0 -1.45em;
+  vertical-align: -.125em;
+  accent-color: var(--share-accent);
+}
+
+.share-prose blockquote {
+  padding: .1em 0 .1em 1.1em;
+  border-left: 3px solid var(--share-border);
+  color: var(--share-muted);
+}
+
+.share-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.share-prose hr {
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--share-border);
+  margin: 2em 0;
+}
+
+.share-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.share-prose code {
+  font-family: var(--share-mono);
+  font-size: .875em;
+  padding: .1em .35em;
+  border-radius: 4px;
+  background: var(--share-code-bg);
+  overflow-wrap: anywhere;
+}
+
+.share-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1em 1.1em;
+  border: 1px solid var(--share-border);
+  border-radius: 8px;
+  background: var(--share-code-bg);
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.share-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: .85rem;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.share-code {
+  position: relative;
+}
+
+/* The copy button sits in a quiet header strip so it never covers code, even while scrolled. */
+.share-code > pre {
+  padding-top: 2.5rem;
+}
+
+.share-code-copy {
+  position: absolute;
+  top: .45rem;
+  right: .5rem;
+  padding: .1rem .5rem;
+  border: 1px solid var(--share-muted);
+  border-radius: 6px;
+  background: var(--share-surface);
+  color: var(--share-text);
+  font: inherit;
+  font-size: .75rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.share-code-copy:hover {
+  border-color: var(--share-accent);
+  color: var(--share-accent);
+}
+
+.share-prose .md-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.share-prose table {
+  border-collapse: collapse;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.share-prose th,
+.share-prose td {
+  padding: .45em .8em;
+  border: 1px solid var(--share-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.share-prose thead th {
+  background: var(--share-code-bg);
+  font-weight: 600;
+}
+
+.share-prose .md-align-center { text-align: center; }
+.share-prose .md-align-right { text-align: right; }
+
+/* Tags and [[wiki links]] are plain text on the public page (§11). */
+.share-prose .note-tag-pill {
+  color: var(--share-muted);
+}
+
+.share-prose .share-wikilink {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.share-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--share-border);
+  font-size: .875rem;
+}
+
+.share-download {
+  color: var(--share-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.share-credit {
+  margin-left: auto;
+  color: var(--share-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- print (§11) */
+
+@media print {
+  @page {
+    margin: 2cm;
+  }
+
+  :root,
+  html {
+    --share-accent: #000 !important;
+  }
+
+  body.share-page {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .share-shell {
+    padding: 0;
+  }
+
+  .share-card {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+
+  .share-footer,
+  .share-copy,
+  .share-copy-status,
+  .share-code-copy {
+    display: none !important;
+  }
+
+  .share-header {
+    border-bottom-color: #000;
+  }
+
+  .share-meta,
+  .share-tags,
+  .share-prose blockquote,
+  .share-prose del,
+  .share-prose .note-tag-pill {
+    color: #000;
+  }
+
+  .share-prose a {
+    color: #000;
+  }
+
+  .share-prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: .9em;
+    overflow-wrap: anywhere;
+  }
+
+  .share-prose pre,
+  .share-prose blockquote,
+  .share-prose table {
+    break-inside: avoid;
+  }
+
+  .share-prose pre {
+    overflow: visible;
+    white-space: pre-wrap;
+  }
+
+  .share-prose pre code {
+    white-space: pre-wrap;
+  }
+
+  .share-title,
+  .share-prose h1,
+  .share-prose h2,
+  .share-prose h3 {
+    break-after: avoid;
+  }
+}
