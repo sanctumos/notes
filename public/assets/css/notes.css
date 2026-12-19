@@ -757,7 +757,8 @@ a:hover {
     background: var(--note-code-bg);
 }
 
-.note-wikilink--unresolved {
+.note-wikilink--unresolved,
+.note-wikilink.is-unresolved {
     color: var(--note-text-muted) !important;
     text-decoration-style: dashed !important;
 }
@@ -1238,6 +1239,292 @@ body[data-note-overlay="open"] .note-companion-bubble { display: none; }
     .note-workspace[data-rail="collapsed"] #note-rail .note-rail__count {
         display: none;
     }
+}
+
+/* ------------------------------------------------------------------ P5-2 workspace & daily helpers (tokens only) */
+.note-rail__icon {
+    flex: none;
+    width: 1.2rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.note-rail__count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--note-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.note-rail__form {
+    padding: 0.25rem 0.5rem;
+}
+
+.note-list__header {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--note-border-subtle);
+    position: sticky;
+    top: 0;
+    background: var(--note-bg-surface);
+    z-index: 2;
+}
+
+.note-list__filter {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.note-list__empty,
+.note-editor-empty {
+    padding: 2.5rem 1.25rem;
+    text-align: center;
+    color: var(--note-text-muted);
+}
+
+.note-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--note-border-subtle);
+}
+
+.note-editor-toolbar__spacer {
+    flex: 1 1 auto;
+    min-width: 0.25rem;
+}
+
+.note-editor-title {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--note-text-primary);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 0;
+    margin: 0 0 0.75rem;
+}
+
+.note-editor-title:focus {
+    outline: none;
+}
+
+.note-editor-title::placeholder,
+#note-body::placeholder {
+    color: var(--note-text-muted);
+}
+
+#note-body {
+    min-height: 52vh;
+}
+
+#note-body:focus {
+    outline: none;
+}
+
+.note-editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--note-border-subtle);
+    color: var(--note-text-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.note-editor-footer button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--note-text-secondary);
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.note-tag-pill {
+    display: inline-block;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--note-accent-soft);
+    color: var(--note-text-primary);
+    font-size: 0.85em;
+}
+
+.note-drawer-item {
+    display: block;
+    padding: 0.55rem 0.65rem;
+    margin-bottom: 0.5rem;
+    background: var(--note-bg-surface);
+    border: 1px solid var(--note-border-subtle);
+    border-radius: var(--note-radius-sm);
+    color: var(--note-text-primary);
+    text-decoration: none;
+}
+
+.note-drawer-item:hover {
+    background: var(--note-accent-soft);
+    color: var(--note-text-primary);
+}
+
+.note-drawer-item__meta {
+    font-size: 0.78rem;
+    color: var(--note-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.note-daily-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.note-daily-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: var(--note-bg-soft);
+    border: 1px solid var(--note-border-subtle);
+    border-radius: var(--note-radius-sm);
+}
+
+.note-daily-day {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2.1rem;
+    border-radius: var(--note-radius-sm);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    color: var(--note-text-secondary);
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.note-daily-day:hover {
+    background: var(--note-accent-soft);
+    color: var(--note-text-primary);
+}
+
+.note-daily-day[data-has-note="1"]::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--note-accent);
+    position: absolute;
+    bottom: 3px;
+}
+
+.note-daily-day[aria-current="date"] {
+    background: var(--note-accent);
+    color: var(--note-on-accent);
+    font-weight: 700;
+}
+
+.note-daily-day[aria-current="date"]::after {
+    background: var(--note-on-accent);
+}
+
+.note-daily-append {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 1rem;
+    background: var(--note-bg-soft);
+    border: 1px solid var(--note-control-border);
+    border-radius: var(--note-radius-sm);
+}
+
+.note-daily-append input[type="text"] {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.note-cmdk-list {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.note-cmdk-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+    padding: 0.55rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--note-border-subtle);
+    background: transparent;
+    color: var(--note-text-primary);
+    text-decoration: none;
+}
+
+.note-cmdk-item:hover,
+.note-cmdk-item[aria-selected="true"] {
+    background: var(--note-accent-soft);
+    color: var(--note-text-primary);
+}
+
+.note-proposal__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.note-proposal__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.note-proposal__body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+    margin: 0.5rem 0 0.75rem;
+    color: var(--note-text-secondary);
+}
+
+.note-policy-option {
+    display: block;
+    padding: 0.45rem 0.65rem;
+    margin-bottom: 0.35rem;
+    border: 1px solid var(--note-border-subtle);
+    border-radius: var(--note-radius-sm);
+    cursor: pointer;
+}
+
+.note-policy-option:has(input:checked) {
+    border-color: var(--note-accent);
+    background: var(--note-accent-soft);
+}
+
+.note-share-popover {
+    min-width: min(300px, calc(100vw - 32px));
+    padding: 0.75rem;
 }
 
 /* ------------------------------------------------------------------ motion (§13.5.8) */
