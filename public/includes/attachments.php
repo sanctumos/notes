@@ -32,16 +32,12 @@ function notesMaxUploadBytes(): int
     return (int)($GLOBALS['__notes_max_upload_bytes'] ?? NOTES_MAX_UPLOAD_BYTES);
 }
 
-/** Create the upload dir (with a deny-all .htaccess as defence in depth) and return it. */
+/** Ensure the upload directory exists and return its path. */
 function notesEnsureUploadDir(): string
 {
     $dir = notesUploadDir();
     if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
         throw new RuntimeException('Cannot create upload directory.');
-    }
-    $ht = $dir . '/.htaccess';
-    if (!is_file($ht)) {
-        @file_put_contents($ht, "Require all denied\nOptions -Indexes\n");
     }
     return $dir;
 }

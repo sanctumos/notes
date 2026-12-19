@@ -193,7 +193,6 @@ final class AttachmentsMarkdownShareTest extends TestCase
         $stored = $this->db->query('SELECT stored_name FROM note_attachments')->fetchColumn();
         $this->assertMatchesRegularExpression('/^[0-9a-f]{32}\.png$/', $stored);
         $this->assertFileExists($this->uploadDir . '/' . $stored);
-        $this->assertFileExists($this->uploadDir . '/.htaccess');
 
         $pdf = notesUploadAttachment($this->db, $this->alice, $n['id'], $this->file("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n", 'doc'));
         $this->assertSame('application/pdf', $pdf['mime_type']);
