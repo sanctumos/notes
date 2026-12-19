@@ -1,0 +1,149 @@
+/* Sanctum Notes — Brutalist Signal (Calendar/Tasks/CRM/Invoicing parity). VISUAL-SPEC §13.
+   Concrete gray, zero radius, no shadows (2px border elevation instead, §13.5.5), signal colours.
+   Display type (Impact / Teko) is scoped to .page-header__title ONLY (§13.5.2).
+   Prose (editor, preview) uses IBM Plex Mono via --note-editor-font, never Barlow Condensed (§13.5.3).
+   Editor, preview, list rows, Inbox cards, diffs and the drawer are body size and never uppercase.
+   Condensed caps are allowed on rail section headings only.
+   Fonts (Barlow Condensed, IBM Plex Mono, Teko) are loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="brutalist"] {
+    /* 13.1 base tokens */
+    --note-bg-app: #d8d8d6;
+    --note-bg-surface: #ececea;
+    --note-bg-soft: #cfcfcf;
+    --note-bg-elevated: #f2f2f0;
+    --note-bg-input: #ffffff;
+    --note-border-subtle: #000000;
+    --note-border-strong: #000000;
+    --note-text-primary: #000000;
+    --note-text-secondary: #111111;
+    --note-text-muted: #333333;
+    --note-accent: #000000;
+    --note-accent-soft: #c8c8c6;
+    --note-accent-hover: #000000;
+    --note-on-accent: #ffffff;
+    --note-shadow-sm: none;
+    --note-shadow-md: none;
+    --note-radius: 0;
+    --note-radius-sm: 0;
+
+    /* 13.2 notes-only tokens. The focus "ring" is an outline: 3px solid #000000, offset 2px. */
+    --note-control-border: #000000;
+    --note-focus-ring: none;
+    --note-focus-outline: 3px solid #000000;
+    --note-link: #0033cc;
+    --note-row-selected-bg: #c8c8c6;
+    --note-mark-bg: #ffe500;
+    --note-code-bg: #dcdcda;
+    --note-ok: #006b2e;
+    --note-warn: #8a3d00;
+    --note-danger: #b00000;
+    --note-capture-rail: #333333;
+    --note-proposal-rail: #000000;
+    --note-diff-add-bg: #c9e8d2;
+    --note-diff-add-fg: #004d21;
+    --note-diff-del-bg: #f2c9c9;
+    --note-diff-del-fg: #8f0000;
+    --note-diff-hunk-bg: var(--note-code-bg);
+    --note-diff-hunk-fg: var(--note-text-muted);
+    --note-nb-fill-pct: 18%;
+    --note-editor-font: "IBM Plex Mono", ui-monospace, monospace;
+    --note-editor-size: 1rem;
+    --note-editor-leading: 1.6;
+    --note-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* 13.3 notebook palette — signal set */
+    --note-nb-1: #0033cc;
+    --note-nb-2: #d40000;
+    --note-nb-3: #007a33;
+    --note-nb-4: #b34700;
+    --note-nb-5: #7a00cc;
+    --note-nb-6: #006b75;
+}
+
+/* Chrome uses the condensed face; prose does not (see the editor rules below). */
+html[data-skin-comp="brutalist"] body {
+    font-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.015em;
+}
+
+/* Display type: page header title only. */
+html[data-skin-comp="brutalist"] .page-header__title {
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Teko", "Barlow Condensed", sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.9;
+}
+
+html[data-skin-comp="brutalist"] .page-header__subtitle {
+    font-family: var(--note-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0;
+}
+
+html[data-skin-comp="brutalist"] .note-brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* Condensed caps allowed on rail section headings only. */
+html[data-skin-comp="brutalist"] .note-rail__heading {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Guardrail §13.5.2–3: prose in IBM Plex Mono at body size, never uppercase. */
+html[data-skin-comp="brutalist"] #note-body,
+html[data-skin-comp="brutalist"] #note-preview,
+html[data-skin-comp="brutalist"] .note-editor-sample,
+html[data-skin-comp="brutalist"] .note-row,
+html[data-skin-comp="brutalist"] .note-proposal,
+html[data-skin-comp="brutalist"] .note-diff,
+html[data-skin-comp="brutalist"] #note-drawer .offcanvas-body {
+    text-transform: none !important;
+    letter-spacing: 0;
+}
+
+html[data-skin-comp="brutalist"] #note-body,
+html[data-skin-comp="brutalist"] #note-preview,
+html[data-skin-comp="brutalist"] .note-editor-sample {
+    font-family: var(--note-editor-font);
+}
+
+/* Guardrail §13.5.5: no shadows, so every layer separation carries a 2px strong border. */
+html[data-skin-comp="brutalist"] .note-card,
+html[data-skin-comp="brutalist"] .card,
+html[data-skin-comp="brutalist"] .note-proposal,
+html[data-skin-comp="brutalist"] .note-skin-card,
+html[data-skin-comp="brutalist"] .note-toast,
+html[data-skin-comp="brutalist"] .modal-content,
+html[data-skin-comp="brutalist"] .dropdown-menu,
+html[data-skin-comp="brutalist"] .note-companion-bubble {
+    border: 2px solid var(--note-border-strong);
+    box-shadow: none;
+}
+
+html[data-skin-comp="brutalist"] .note-navbar {
+    border-bottom: 2px solid var(--note-border-strong);
+}
+
+html[data-skin-comp="brutalist"] .btn,
+html[data-skin-comp="brutalist"] .badge,
+html[data-skin-comp="brutalist"] .form-control,
+html[data-skin-comp="brutalist"] .form-select,
+html[data-skin-comp="brutalist"] .nav-tabs .nav-link {
+    border-radius: 0;
+}
+
+html[data-skin-comp="brutalist"] .btn {
+    border-width: 2px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+html[data-skin-comp="brutalist"] .form-control,
+html[data-skin-comp="brutalist"] .form-select {
+    border-width: 2px;
+}
