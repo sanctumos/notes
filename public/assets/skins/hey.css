@@ -1,0 +1,127 @@
+/* Sanctum Notes — HEY Bold (Calendar/Tasks/CRM/Invoicing parity). VISUAL-SPEC §13.
+   High contrast, stamp frames on cards, the drawer, modals, Inbox cards and buttons
+   (never on note list rows or diff lines, §13.5.4), electric blue accent.
+   Fonts (Fraunces + IBM Plex Sans + IBM Plex Mono) are loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="hey"] {
+    /* 13.1 base tokens */
+    --note-bg-app: #e9edf3;
+    --note-bg-surface: #ffffff;
+    --note-bg-soft: #ffffff;
+    --note-bg-elevated: #ffffff;
+    --note-bg-input: #ffffff;
+    --note-border-subtle: #000000;
+    --note-border-strong: #000000;
+    --note-text-primary: #000000;
+    --note-text-secondary: #111111;
+    --note-text-muted: #444444;
+    --note-accent: #0047ff;
+    --note-accent-soft: #e8f0ff;
+    --note-accent-hover: #0036cc;
+    --note-on-accent: #ffffff;
+    --note-shadow-sm: 2px 2px 0 rgba(0,0,0,.12);
+    --note-shadow-md: 3px 3px 0 rgba(0,0,0,.14);
+    --note-radius: 12px;
+    --note-radius-sm: 8px;
+
+    /* 13.2 notes-only tokens */
+    --note-control-border: #000000;
+    --note-focus-ring: 0 0 0 3px #e8f0ff, 0 0 0 5px #0047ff;
+    --note-focus-outline: none;
+    --note-link: #0047ff;
+    --note-row-selected-bg: #e8f0ff;
+    --note-mark-bg: #fff1a8;
+    --note-code-bg: #f3f5f8;
+    --note-ok: #0a7a3d;
+    --note-warn: #8a5300;
+    --note-danger: #c8102e;
+    --note-capture-rail: #444444;
+    --note-proposal-rail: #0047ff;
+    --note-diff-add-bg: #e6f4ea;
+    --note-diff-add-fg: #0a5c2e;
+    --note-diff-del-bg: #fde8ea;
+    --note-diff-del-fg: #a10e25;
+    --note-diff-hunk-bg: var(--note-code-bg);
+    --note-diff-hunk-fg: var(--note-text-muted);
+    --note-nb-fill-pct: 14%;
+    --note-editor-font: "IBM Plex Sans", system-ui, sans-serif;
+    --note-editor-size: 1.0625rem;
+    --note-editor-leading: 1.65;
+    --note-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* 13.3 notebook palette — bright primaries */
+    --note-nb-1: #0047ff;
+    --note-nb-2: #d1242f;
+    --note-nb-3: #16804f;
+    --note-nb-4: #b35c00;
+    --note-nb-5: #6e3ad6;
+    --note-nb-6: #00777a;
+}
+
+html[data-skin-comp="hey"] body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+html[data-skin-comp="hey"] .page-header__title,
+html[data-skin-comp="hey"] .note-brand,
+html[data-skin-comp="hey"] .note-login__brand {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+html[data-skin-comp="hey"] .page-header__title {
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    line-height: 1.05;
+}
+
+html[data-skin-comp="hey"] .note-navbar {
+    border-bottom: 2px solid var(--note-border-strong);
+}
+
+html[data-skin-comp="hey"] .note-navbar .nav-link.active {
+    border-bottom: 3px solid var(--note-accent);
+}
+
+/* Stamp frames: cards, drawer, modals, Inbox cards, skin cards, toasts. */
+html[data-skin-comp="hey"] .note-card,
+html[data-skin-comp="hey"] .card,
+html[data-skin-comp="hey"] .note-proposal,
+html[data-skin-comp="hey"] .note-skin-card,
+html[data-skin-comp="hey"] .note-toast,
+html[data-skin-comp="hey"] .modal-content {
+    border: 2px solid var(--note-border-strong);
+    box-shadow: var(--note-shadow-sm);
+}
+
+html[data-skin-comp="hey"] #note-drawer {
+    box-shadow: var(--note-shadow-md);
+}
+
+/* Buttons: pill, 2px frame. */
+html[data-skin-comp="hey"] .btn-primary,
+html[data-skin-comp="hey"] .btn-outline-primary,
+html[data-skin-comp="hey"] .btn-outline-secondary,
+html[data-skin-comp="hey"] .btn-outline,
+html[data-skin-comp="hey"] .btn-danger {
+    border-width: 2px;
+    border-radius: 999px;
+    font-weight: 700;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+html[data-skin-comp="hey"] .form-control,
+html[data-skin-comp="hey"] .form-select {
+    border-width: 2px;
+}
+
+html[data-skin-comp="hey"] .note-settings-tabs .nav-link {
+    font-weight: 700;
+}
+
+/* Guardrail §13.5.4: never stamp-frame list rows or diff lines. */
+html[data-skin-comp="hey"] .note-row,
+html[data-skin-comp="hey"] .note-diff__line {
+    box-shadow: none;
+}

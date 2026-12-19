@@ -1,0 +1,108 @@
+/* Sanctum Notes — Ledger & Ink (Calendar/Tasks/CRM/Invoicing parity). VISUAL-SPEC §13.
+   Cream paper, editorial serif prose, square corners, muted inks.
+   Black accent: never used for notebook, diff or status colour (§13.5.1).
+   Borders are hairlines below 3:1, so controls use --note-control-border (§13.4).
+   Fonts (Crimson Pro + IBM Plex Mono) are loaded by layout.php only while this skin is active. */
+
+html[data-skin-comp="ledger"] {
+    /* 13.1 base tokens */
+    --note-bg-app: #faf6ef;
+    --note-bg-surface: #fffdf8;
+    --note-bg-soft: #f5f0e6;
+    --note-bg-elevated: #fffdf8;
+    --note-bg-input: #ffffff;
+    --note-border-subtle: rgba(26,24,20,.14);
+    --note-border-strong: rgba(26,24,20,.28);
+    --note-text-primary: #1a1814;
+    --note-text-secondary: #3d3830;
+    --note-text-muted: #6b6458;
+    --note-accent: #1a1814;
+    --note-accent-soft: #efe9dc;
+    --note-accent-hover: #000000;
+    --note-on-accent: #fffdf8;
+    --note-shadow-sm: 0 1px 2px rgba(26,24,20,.08), 0 5px 14px rgba(26,24,20,.05);
+    --note-shadow-md: 0 2px 4px rgba(26,24,20,.1), 0 8px 20px rgba(26,24,20,.06);
+    --note-radius: 0;
+    --note-radius-sm: 0;
+
+    /* 13.2 notes-only tokens */
+    --note-control-border: #8a8173;
+    --note-focus-ring: 0 0 0 2px #1a1814;
+    --note-focus-outline: none;
+    --note-link: #2b4c7e;
+    --note-row-selected-bg: #efe9dc;
+    --note-mark-bg: #f1e2a6;
+    --note-code-bg: #f5f0e6;
+    --note-ok: #2f5d3a;
+    --note-warn: #7a5600;
+    --note-danger: #9b1c1c;
+    --note-capture-rail: #6b6458;
+    --note-proposal-rail: #2b4c7e;
+    --note-diff-add-bg: #e9efe1;
+    --note-diff-add-fg: #2f5d3a;
+    --note-diff-del-bg: #f5e4e1;
+    --note-diff-del-fg: #8a1a1a;
+    --note-diff-hunk-bg: var(--note-code-bg);
+    --note-diff-hunk-fg: var(--note-text-muted);
+    --note-nb-fill-pct: 12%;
+    --note-editor-font: "Crimson Pro", Georgia, serif;
+    --note-editor-size: 1.1875rem;
+    --note-editor-leading: 1.6;
+    --note-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* 13.3 notebook palette — muted inks */
+    --note-nb-1: #2b4c7e;
+    --note-nb-2: #7a2840;
+    --note-nb-3: #4a6b3a;
+    --note-nb-4: #8a6200;
+    --note-nb-5: #6b3a5e;
+    --note-nb-6: #4a5866;
+}
+
+html[data-skin-comp="ledger"] body {
+    font-family: "Crimson Pro", Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+}
+
+html[data-skin-comp="ledger"] .page-header__title,
+html[data-skin-comp="ledger"] .note-brand,
+html[data-skin-comp="ledger"] .note-login__brand {
+    font-family: "Crimson Pro", Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+html[data-skin-comp="ledger"] .page-header__title {
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+}
+
+html[data-skin-comp="ledger"] .page-header__subtitle {
+    font-style: italic;
+    color: var(--note-text-secondary);
+}
+
+/* Ruled-ledger feel: double rule under the nav, square everything. */
+html[data-skin-comp="ledger"] .note-navbar {
+    border-bottom: 3px double var(--note-border-strong);
+}
+
+html[data-skin-comp="ledger"] .note-navbar .nav-link.active {
+    border-bottom-color: var(--note-accent);
+}
+
+html[data-skin-comp="ledger"] .btn,
+html[data-skin-comp="ledger"] .badge,
+html[data-skin-comp="ledger"] .form-control,
+html[data-skin-comp="ledger"] .form-select,
+html[data-skin-comp="ledger"] .nav-tabs .nav-link {
+    border-radius: 0;
+}
+
+html[data-skin-comp="ledger"] .note-nav-badge {
+    border-radius: 999px;
+}
+
+html[data-skin-comp="ledger"] .note-section-title {
+    border-bottom: 1px solid var(--note-border-subtle);
+    padding-bottom: 0.35rem;
+}

@@ -1,0 +1,1256 @@
+/*
+ * Sanctum Notes — shared structural styles.
+ * Contract: docs/VISUAL-SPEC.md. This file consumes ONLY --note-* tokens declared by
+ * assets/skins/<slug>.css (no hard-coded colours). Breakpoints are mobile-first (Bootstrap 5):
+ * <768 (base) · 768–991 · 992–1199 · ≥1200.
+ */
+
+/* ------------------------------------------------------------------ geometry tokens (§13.2, all skins) */
+html[data-skin-comp] {
+    --note-rail-w: 220px;
+    --note-strip-w: 44px;
+    --note-list-w: 280px;
+    --note-editor-measure: 68ch;
+    --note-drawer-w: 420px;
+    --note-bottom-bar-h: 56px;
+    --note-nav-h: 56px;
+    --note-header-h-mobile: 48px;
+    --note-bubble-size: 56px;
+
+    /* Bootstrap bridge */
+    --bs-body-bg: var(--note-bg-app);
+    --bs-body-color: var(--note-text-primary);
+    --bs-secondary-color: var(--note-text-muted);
+    --bs-tertiary-bg: var(--note-bg-soft);
+    --bs-border-color: var(--note-border-subtle);
+    --bs-border-radius: var(--note-radius-sm);
+    --bs-border-radius-lg: var(--note-radius);
+    --bs-link-hover-color: var(--note-link);
+    --bs-emphasis-color: var(--note-text-primary);
+    --bs-heading-color: var(--note-text-primary);
+    --bs-code-color: var(--note-text-primary);
+    --bs-highlight-bg: var(--note-mark-bg);
+    --bs-highlight-color: var(--note-text-primary);
+    --bs-offcanvas-bg: var(--note-bg-elevated);
+    --bs-modal-bg: var(--note-bg-elevated);
+}
+
+/* ------------------------------------------------------------------ zero horizontal overflow (§3.1) */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body.note-app {
+    background: var(--note-bg-app);
+    color: var(--note-text-primary);
+    min-height: 100vh;
+    /* room for the mobile bottom bar (§4.3) */
+    padding-bottom: calc(var(--note-bottom-bar-h) + env(safe-area-inset-bottom));
+}
+
+body.note-app--no-bottom-bar {
+    padding-bottom: 0;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: var(--note-mono);
+    background: var(--note-code-bg);
+    color: var(--note-text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: var(--note-radius-sm);
+}
+
+code,
+kbd,
+samp {
+    font-family: var(--note-mono);
+}
+
+mark {
+    background: var(--note-mark-bg);
+    color: var(--note-text-primary);
+    padding: 0 0.1em;
+}
+
+a {
+    color: var(--note-link);
+}
+
+a:hover {
+    color: var(--note-link);
+}
+
+.note-skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    z-index: 2000;
+    padding: 0.4rem 0.75rem;
+    background: var(--note-bg-elevated);
+    color: var(--note-text-primary);
+    border: 2px solid var(--note-control-border);
+}
+
+/* Focus: ring (box-shadow) for most skins; brutalist uses a 3px outline with a 2px offset. */
+:where(.note-app) :focus-visible {
+    outline: var(--note-focus-outline, none);
+    outline-offset: 2px;
+    box-shadow: var(--note-focus-ring);
+}
+
+.text-muted,
+.note-muted {
+    color: var(--note-text-muted) !important;
+}
+
+.note-wrap {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.note-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------------ Bootstrap components */
+.btn-primary {
+    --bs-btn-bg: var(--note-accent);
+    --bs-btn-border-color: var(--note-accent);
+    --bs-btn-color: var(--note-on-accent);
+    --bs-btn-hover-bg: var(--note-accent-hover);
+    --bs-btn-hover-border-color: var(--note-accent-hover);
+    --bs-btn-hover-color: var(--note-on-accent);
+    --bs-btn-active-bg: var(--note-accent-hover);
+    --bs-btn-active-border-color: var(--note-accent-hover);
+    --bs-btn-active-color: var(--note-on-accent);
+    --bs-btn-disabled-bg: var(--note-accent);
+    --bs-btn-disabled-border-color: var(--note-accent);
+    --bs-btn-disabled-color: var(--note-on-accent);
+    --bs-btn-focus-box-shadow: var(--note-focus-ring);
+}
+
+.btn-outline-primary,
+.btn-outline,
+.btn-outline-secondary {
+    --bs-btn-color: var(--note-text-primary);
+    --bs-btn-border-color: var(--note-control-border);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: var(--note-accent-soft);
+    --bs-btn-hover-color: var(--note-text-primary);
+    --bs-btn-hover-border-color: var(--note-control-border);
+    --bs-btn-active-bg: var(--note-accent-soft);
+    --bs-btn-active-color: var(--note-text-primary);
+    --bs-btn-active-border-color: var(--note-control-border);
+    --bs-btn-disabled-color: var(--note-text-muted);
+    --bs-btn-disabled-border-color: var(--note-control-border);
+    --bs-btn-focus-box-shadow: var(--note-focus-ring);
+}
+
+.btn-link {
+    --bs-btn-color: var(--note-text-secondary);
+    --bs-btn-hover-color: var(--note-text-primary);
+    --bs-btn-active-color: var(--note-text-primary);
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--note-danger);
+    --bs-btn-border-color: var(--note-danger);
+    --bs-btn-color: var(--note-on-accent);
+    --bs-btn-hover-bg: var(--note-danger);
+    --bs-btn-hover-border-color: var(--note-danger);
+    --bs-btn-hover-color: var(--note-on-accent);
+    --bs-btn-active-bg: var(--note-danger);
+    --bs-btn-active-border-color: var(--note-danger);
+    --bs-btn-active-color: var(--note-on-accent);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--note-bg-input);
+    color: var(--note-text-primary);
+    border-color: var(--note-control-border);
+    border-radius: var(--note-radius-sm);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--note-bg-input);
+    color: var(--note-text-primary);
+    border-color: var(--note-control-border);
+    box-shadow: var(--note-focus-ring);
+}
+
+.form-control::placeholder {
+    color: var(--note-text-muted);
+}
+
+.form-check-input {
+    background-color: var(--note-bg-input);
+    border-color: var(--note-control-border);
+}
+
+.form-check-input:checked {
+    background-color: var(--note-accent);
+    border-color: var(--note-accent);
+}
+
+.form-label,
+.form-text {
+    color: var(--note-text-secondary);
+}
+
+.invalid-feedback,
+.note-field-error {
+    color: var(--note-danger);
+}
+
+.form-control.is-invalid {
+    border-color: var(--note-danger);
+}
+
+.alert.note-alert {
+    background: var(--note-bg-surface);
+    color: var(--note-text-primary);
+    border: 1px solid var(--note-control-border);
+    border-left: 4px solid var(--note-control-border);
+    border-radius: var(--note-radius-sm);
+    overflow-wrap: anywhere;
+}
+
+.alert-success.note-alert { border-left-color: var(--note-ok); }
+.alert-warning.note-alert { border-left-color: var(--note-warn); }
+.alert-danger.note-alert { border-left-color: var(--note-danger); }
+
+.dropdown-menu {
+    --bs-dropdown-bg: var(--note-bg-elevated);
+    --bs-dropdown-color: var(--note-text-primary);
+    --bs-dropdown-link-color: var(--note-text-primary);
+    --bs-dropdown-link-hover-bg: var(--note-accent-soft);
+    --bs-dropdown-link-hover-color: var(--note-text-primary);
+    --bs-dropdown-link-active-bg: var(--note-accent-soft);
+    --bs-dropdown-link-active-color: var(--note-text-primary);
+    --bs-dropdown-border-color: var(--note-control-border);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--note-text-primary);
+    --bs-table-border-color: var(--note-border-subtle);
+}
+
+.modal-content {
+    background: var(--note-bg-elevated);
+    color: var(--note-text-primary);
+    border-radius: var(--note-radius);
+}
+
+/* ------------------------------------------------------------------ top navbar (§2.4) */
+.note-navbar {
+    background: var(--note-bg-surface);
+    border-bottom: 1px solid var(--note-border-strong);
+    min-height: var(--note-header-h-mobile);
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    --bs-navbar-color: var(--note-text-secondary);
+    --bs-navbar-hover-color: var(--note-text-primary);
+    --bs-navbar-active-color: var(--note-text-primary);
+    --bs-navbar-brand-color: var(--note-text-primary);
+    --bs-navbar-brand-hover-color: var(--note-text-primary);
+}
+
+.note-navbar .container-fluid {
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.note-navbar .nav-link {
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.note-navbar .nav-link.active {
+    color: var(--note-text-primary);
+    border-bottom-color: var(--note-accent);
+}
+
+.note-brand {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.note-brand__mark {
+    color: var(--note-accent);
+}
+
+.note-navbar__title {
+    font-weight: 600;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* < 768px: a 48px header with the glyph and page title only — no nav items, no hamburger. */
+.note-navbar__nav {
+    display: none;
+}
+
+.note-nav-badge {
+    background: var(--note-accent);
+    color: var(--note-on-accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    vertical-align: 0.1em;
+}
+
+.note-nav-badge[hidden] {
+    display: none !important;
+}
+
+.note-user-menu__meta {
+    color: var(--note-text-muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.note-flashes {
+    padding-top: 0.75rem;
+}
+
+/* ------------------------------------------------------------------ page chrome */
+.note-main {
+    min-width: 0;
+}
+
+.note-page {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem clamp(12px, 3vw, 24px) 2rem;
+    min-width: 0;
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.page-header > * {
+    min-width: 0;
+}
+
+.page-header__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.page-header__subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--note-text-muted);
+}
+
+.note-card {
+    background: var(--note-bg-surface);
+    color: var(--note-text-primary);
+    border: 1px solid var(--note-border-strong);
+    border-radius: var(--note-radius);
+    box-shadow: var(--note-shadow-sm);
+    min-width: 0;
+}
+
+.note-card__body {
+    padding: clamp(14px, 3vw, 24px);
+}
+
+.note-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+/* Settings tab bar (§1): real links, wraps rather than overflowing. */
+.note-settings-tabs {
+    --bs-nav-tabs-border-color: var(--note-border-strong);
+    --bs-nav-tabs-link-active-bg: var(--note-bg-surface);
+    --bs-nav-tabs-link-active-color: var(--note-text-primary);
+    --bs-nav-tabs-link-active-border-color: var(--note-control-border) var(--note-control-border) var(--note-bg-surface);
+    --bs-nav-link-color: var(--note-text-secondary);
+    --bs-nav-link-hover-color: var(--note-text-primary);
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.note-settings-tabs .nav-link {
+    white-space: nowrap;
+}
+
+.note-settings-tabs .nav-link.active {
+    font-weight: 700;
+}
+
+.note-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.note-table td,
+.note-table th {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------ Appearance: skin cards (§9) */
+.note-skin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+}
+
+.note-skin-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.85rem;
+    background: var(--note-bg-surface);
+    border: 1px solid var(--note-control-border);
+    border-radius: var(--note-radius);
+    cursor: pointer;
+    min-width: 0;
+}
+
+.note-skin-card:has(input:checked) {
+    outline: 2px solid var(--note-accent);
+    outline-offset: 1px;
+}
+
+.note-skin-card__head {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.note-skin-card__name {
+    font-weight: 700;
+}
+
+.note-skin-card__desc {
+    color: var(--note-text-muted);
+    font-size: 0.85rem;
+}
+
+/* The mini-preview re-declares that skin's --note-* tokens inline, so it renders in its own palette. */
+.note-skin-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.6rem;
+    background: var(--note-bg-app);
+    color: var(--note-text-primary);
+    border: 1px solid var(--note-border-strong);
+    border-radius: var(--note-radius-sm);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.note-skin-preview .note-row {
+    background: var(--note-row-selected-bg);
+    border-left: 3px solid var(--note-accent);
+}
+
+.note-editor-sample {
+    margin: 0;
+    font-family: var(--note-editor-font);
+    font-size: var(--note-editor-size);
+    line-height: var(--note-editor-leading);
+    color: var(--note-text-primary);
+    background: var(--note-bg-surface);
+    padding: 0.35rem 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.note-skin-preview .note-diff {
+    font-size: 0.75rem;
+}
+
+/* Share accent row */
+.note-accent-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.note-share-preview {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--share-accent);
+    color: var(--share-on-accent);
+    font-weight: 600;
+}
+
+/* Webhooks */
+.note-status-pill {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--note-control-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--note-text-secondary);
+    white-space: nowrap;
+}
+
+.note-status-pill[data-state="ok"] { border-color: var(--note-ok); color: var(--note-ok); }
+.note-status-pill[data-state="error"] { border-color: var(--note-danger); color: var(--note-danger); }
+
+.note-secret {
+    display: block;
+    font-family: var(--note-mono);
+    background: var(--note-code-bg);
+    padding: 0.5rem 0.75rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.note-events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
+/* ------------------------------------------------------------------ login */
+.note-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+}
+
+.note-login__card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.note-login__brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------------ workspace geometry (§3, P5-2 consumes) */
+.note-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100vh - var(--note-header-h-mobile) - var(--note-bottom-bar-h));
+    min-width: 0;
+}
+
+.note-workspace > * {
+    min-width: 0;
+}
+
+/* < 768px: a single pane chosen by ?pane= (data-pane on the workspace). */
+.note-workspace #note-rail,
+.note-workspace #note-list,
+.note-workspace .note-editor-pane {
+    display: none;
+}
+
+.note-workspace[data-pane="rail"] #note-rail,
+.note-workspace[data-pane="list"] #note-list,
+.note-workspace:not([data-pane]) #note-list,
+.note-workspace[data-pane="editor"] .note-editor-pane {
+    display: block;
+}
+
+#note-rail {
+    background: var(--note-bg-soft);
+    border-right: 1px solid var(--note-border-subtle);
+    padding: 0.75rem 0.5rem;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+.note-rail__heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--note-text-muted);
+    margin: 1rem 0.5rem 0.35rem;
+}
+
+#note-rail a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    color: var(--note-text-secondary);
+    text-decoration: none;
+    border-radius: var(--note-radius-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#note-rail a[aria-current] {
+    background: var(--note-row-selected-bg);
+    color: var(--note-text-primary);
+}
+
+#note-list {
+    background: var(--note-bg-surface);
+    border-right: 1px solid var(--note-border-subtle);
+    overflow-y: auto;
+    min-width: 0;
+}
+
+.note-row {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--note-border-subtle);
+    color: var(--note-text-primary);
+    text-decoration: none;
+    min-width: 0;
+}
+
+.note-row:hover {
+    color: var(--note-text-primary);
+    background: var(--note-accent-soft);
+}
+
+/* Selected row: background + 3px accent rail + aria-current (never colour alone, §4.2). */
+.note-row[aria-current="true"] {
+    background: var(--note-row-selected-bg);
+    border-left-color: var(--note-accent);
+}
+
+.note-row__title {
+    display: block;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-row__title--untitled {
+    color: var(--note-text-muted);
+    font-style: italic;
+}
+
+.note-row__snippet {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--note-text-muted);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.note-row__meta {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    color: var(--note-text-muted);
+    font-size: 0.8rem;
+    min-width: 0;
+}
+
+.note-nb-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--nb, var(--note-nb-1));
+}
+
+[data-nb="1"] { --nb: var(--note-nb-1); }
+[data-nb="2"] { --nb: var(--note-nb-2); }
+[data-nb="3"] { --nb: var(--note-nb-3); }
+[data-nb="4"] { --nb: var(--note-nb-4); }
+[data-nb="5"] { --nb: var(--note-nb-5); }
+[data-nb="6"] { --nb: var(--note-nb-6); }
+
+.note-nb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nb, var(--note-nb-1)) var(--note-nb-fill-pct), var(--note-bg-surface));
+    color: var(--note-text-primary);
+}
+
+.note-editor-pane {
+    background: var(--note-bg-surface);
+    padding: clamp(16px, 4vw, 48px);
+    min-width: 0;
+}
+
+/* The writing column: ~68ch measure, centered, never a fixed pixel width (§3). */
+.note-editor-column {
+    width: 100%;
+    max-width: var(--note-editor-measure);
+    margin: 0 auto;
+    min-width: 0;
+}
+
+#note-body {
+    display: block;
+    width: 100%;
+    resize: none;
+    border: 0;
+    background: transparent;
+    color: var(--note-text-primary);
+    font-family: var(--note-editor-font);
+    font-size: var(--note-editor-size);
+    line-height: var(--note-editor-leading);
+    padding: 0;
+}
+
+#note-preview {
+    font-family: var(--note-editor-font);
+    font-size: var(--note-editor-size);
+    line-height: var(--note-editor-leading);
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+#note-preview a {
+    color: var(--note-link);
+    text-decoration: underline;
+}
+
+#note-preview table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#note-preview code {
+    background: var(--note-code-bg);
+}
+
+.note-wikilink--unresolved {
+    color: var(--note-text-muted) !important;
+    text-decoration-style: dashed !important;
+}
+
+#note-status {
+    color: var(--note-text-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    margin-top: 1rem;
+}
+
+.note-mode .btn.active,
+.note-mode[aria-pressed="true"] {
+    background: var(--note-accent);
+    color: var(--note-on-accent);
+    border-color: var(--note-accent);
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ diff grammar (§6.5) */
+.note-diff {
+    font-family: var(--note-mono);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--note-border-strong);
+    border-radius: var(--note-radius-sm);
+    background: var(--note-bg-surface);
+    min-width: 0;
+}
+
+.note-diff__hunk {
+    display: block;
+    padding: 0.2rem 0.6rem;
+    background: var(--note-diff-hunk-bg);
+    color: var(--note-diff-hunk-fg);
+    font-size: 0.78rem;
+}
+
+.note-diff__line {
+    display: block;
+    position: relative;
+    padding: 0 0.6rem 0 1.6rem;
+    border-left: 3px solid transparent;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--note-text-secondary);
+}
+
+.note-diff__line::before {
+    content: " ";
+    position: absolute;
+    left: 0.45rem;
+    user-select: none;
+}
+
+.note-diff__line[data-op="add"] {
+    background: var(--note-diff-add-bg);
+    color: var(--note-diff-add-fg);
+    border-left-color: var(--note-diff-add-fg);
+}
+
+.note-diff__line[data-op="add"]::before {
+    content: "+";
+}
+
+.note-diff__line[data-op="del"] {
+    background: var(--note-diff-del-bg);
+    color: var(--note-diff-del-fg);
+    border-left-color: var(--note-diff-del-fg);
+}
+
+.note-diff__line[data-op="del"]::before {
+    content: "\2212";
+}
+
+.note-diff__line[data-op="ctx"] {
+    background: transparent;
+}
+
+/* ------------------------------------------------------------------ Inbox cards + bulk bar (§6) */
+.note-proposal {
+    background: var(--note-bg-surface);
+    border: 1px solid var(--note-border-strong);
+    border-left: 3px solid var(--note-proposal-rail);
+    border-radius: var(--note-radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.note-proposal[data-proposal-type="capture"] {
+    border-left: 3px dotted var(--note-capture-rail);
+}
+
+.note-proposal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.note-proposal__stale {
+    color: var(--note-warn);
+}
+
+.note-prov {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 100%;
+    color: var(--note-text-muted);
+    text-decoration: none;
+    min-width: 0;
+}
+
+.note-prov__label {
+    flex: none;
+    border: 1px solid var(--note-border-strong);
+    border-radius: 999px;
+    padding: 0 0.45rem;
+    font-size: 0.75rem;
+    color: var(--note-text-secondary);
+}
+
+.note-prov__ref {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+#inbox-bulk-bar {
+    position: sticky;
+    bottom: calc(var(--note-bottom-bar-h) + env(safe-area-inset-bottom));
+    z-index: 1010;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    background: var(--note-bg-elevated);
+    color: var(--note-text-primary);
+    border: 2px solid var(--note-border-strong);
+    border-radius: var(--note-radius-sm);
+    box-shadow: var(--note-shadow-md);
+}
+
+#inbox-bulk-bar[data-step="idle"] {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ shared drawer (§7) */
+#note-drawer {
+    --bs-offcanvas-width: var(--note-drawer-w);
+    --bs-offcanvas-bg: var(--note-bg-elevated);
+    --bs-offcanvas-color: var(--note-text-primary);
+    max-width: 100vw;
+    background: var(--note-bg-elevated);
+    color: var(--note-text-primary);
+    box-shadow: var(--note-shadow-md);
+    border-left: 2px solid var(--note-border-strong);
+}
+
+#note-drawer .offcanvas-header {
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--note-border-strong);
+    padding: 0.5rem 0.75rem;
+}
+
+.note-drawer__tabs {
+    display: flex;
+    gap: 0.25rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+#note-drawer [role="tab"] {
+    background: transparent;
+    color: var(--note-text-secondary);
+    border: 1px solid transparent;
+    border-radius: var(--note-radius-sm);
+    padding: 0.3rem 0.6rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#note-drawer [role="tab"][aria-selected="true"] {
+    color: var(--note-text-primary);
+    border-color: var(--note-control-border);
+    background: var(--note-accent-soft);
+}
+
+#note-drawer [role="tab"][aria-disabled="true"] {
+    color: var(--note-text-muted);
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.note-drawer__expand {
+    display: none;
+    white-space: nowrap;
+}
+
+#note-drawer[data-drawer-tab="archivist"] .note-drawer__expand {
+    display: inline-block;
+}
+
+#note-drawer .offcanvas-body {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.note-drawer__empty {
+    color: var(--note-text-muted);
+}
+
+/* < 768px: the drawer becomes a full-height bottom sheet (§3). */
+@media (max-width: 767.98px) {
+    #note-drawer.offcanvas-end {
+        top: 0;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        border-left: 0;
+        border-top: 2px solid var(--note-border-strong);
+        transform: translateY(100%);
+    }
+
+    #note-drawer.offcanvas-end.showing,
+    #note-drawer.offcanvas-end.show:not(.hiding) {
+        transform: none;
+    }
+}
+
+/* ------------------------------------------------------------------ companion bubble (§2.2, §12; P5-4 renders it) */
+.note-companion-bubble {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + var(--note-bottom-bar-h) + env(safe-area-inset-bottom));
+    z-index: 1030;
+    width: var(--note-bubble-size);
+    height: var(--note-bubble-size);
+    border-radius: 50%;
+    background: var(--note-accent);
+    color: var(--note-on-accent);
+    border: 2px solid var(--note-control-border);
+    box-shadow: var(--note-shadow-md);
+}
+
+.note-companion-bubble[data-attention="1"]::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--note-danger);
+}
+
+/* The overlay rule: the bubble never covers Save, Merge Diff, Restore or a confirm button. */
+body[data-note-overlay="open"] .note-companion-bubble { display: none; }
+
+/* ------------------------------------------------------------------ mobile bottom bar (§4.3) */
+#note-bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1020;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    height: calc(var(--note-bottom-bar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--note-bg-surface);
+    border-top: 1px solid var(--note-border-strong);
+}
+
+#note-bottom-bar[data-keyboard="1"] {
+    display: none;
+}
+
+#note-bottom-bar [data-bb] {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--note-text-secondary);
+    text-decoration: none;
+    line-height: 1.1;
+}
+
+#note-bottom-bar [data-bb][aria-current="page"] {
+    color: var(--note-text-primary);
+    font-weight: 700;
+}
+
+#note-bottom-bar [data-bb][aria-disabled="true"] {
+    color: var(--note-text-muted);
+    pointer-events: none;
+}
+
+.note-bb__icon {
+    font-size: 1.15rem;
+}
+
+.note-bb__label {
+    font-size: 0.7rem;
+}
+
+/* 6px accent dot on Menu while Inbox pending > 0 (§4.3). */
+#note-bottom-bar [data-bb="menu"][data-pending-dot="1"]::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 8px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--note-accent);
+}
+
+#note-menu-sheet {
+    --bs-offcanvas-bg: var(--note-bg-elevated);
+    --bs-offcanvas-color: var(--note-text-primary);
+    --bs-offcanvas-height: auto;
+    border-top: 2px solid var(--note-border-strong);
+}
+
+#note-menu-sheet .nav-link {
+    color: var(--note-text-primary);
+    font-weight: 600;
+    padding: 0.6rem 0.25rem;
+}
+
+#note-menu-sheet .nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--note-accent);
+    text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------------ toasts (§10) */
+.note-toast-stack {
+    position: fixed;
+    left: 16px;
+    bottom: calc(16px + var(--note-bottom-bar-h) + env(safe-area-inset-bottom));
+    z-index: 1090;
+    max-width: calc(100vw - 32px);
+}
+
+.note-toast {
+    background: var(--note-bg-elevated);
+    color: var(--note-text-primary);
+    border: 1px solid var(--note-control-border);
+    border-radius: var(--note-radius-sm);
+    padding: 0.6rem 0.9rem;
+    box-shadow: var(--note-shadow-md);
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ command palette width (§3.1.7) */
+#cmdk-modal .modal-dialog {
+    width: min(640px, calc(100vw - 32px));
+    max-width: none;
+}
+
+/* ================================================================== ≥ 768px */
+@media (min-width: 768px) {
+    body.note-app {
+        padding-bottom: 0;
+    }
+
+    #note-bottom-bar {
+        display: none;
+    }
+
+    .note-navbar {
+        min-height: var(--note-nav-h);
+    }
+
+    .note-navbar__nav {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .note-navbar__title {
+        display: none;
+    }
+
+    .note-companion-bubble {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    .note-toast-stack {
+        bottom: 24px;
+    }
+
+    #inbox-bulk-bar {
+        bottom: 0;
+    }
+
+    .note-workspace {
+        --note-list-w: 260px;
+        grid-template-columns: var(--note-list-w) minmax(0, 1fr);
+        min-height: calc(100vh - var(--note-nav-h));
+    }
+
+    .note-workspace #note-list,
+    .note-workspace .note-editor-pane {
+        display: block;
+    }
+
+    /* 768–991: the rail is an offcanvas-start overlay (280px), opened from ☰ or [. */
+    .note-workspace #note-rail {
+        display: none;
+    }
+}
+
+/* ================================================================== 992–1199 */
+@media (min-width: 992px) {
+    .note-workspace {
+        --note-list-w: 280px;
+        grid-template-columns: var(--note-strip-w) var(--note-list-w) minmax(0, 1fr);
+    }
+
+    .note-workspace #note-rail {
+        display: block;
+        padding: 0.5rem 0.25rem;
+    }
+
+    /* 44px icon strip: labels collapse, icons stay. */
+    .note-workspace #note-rail .note-rail__label,
+    .note-workspace #note-rail .note-rail__heading,
+    .note-workspace #note-rail .note-rail__count {
+        display: none;
+    }
+}
+
+/* ================================================================== ≥ 1200px: calm 3-pane 220 | 280 | editor */
+@media (min-width: 1200px) {
+    .note-workspace {
+        grid-template-columns: var(--note-rail-w) var(--note-list-w) minmax(0, 1fr);
+    }
+
+    .note-workspace #note-rail {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .note-workspace #note-rail .note-rail__label,
+    .note-workspace #note-rail .note-rail__heading,
+    .note-workspace #note-rail .note-rail__count {
+        display: revert;
+    }
+
+    /* `[` collapses the rail to the strip (persisted in localStorage['note.rail']). */
+    .note-workspace[data-rail="collapsed"] {
+        grid-template-columns: var(--note-strip-w) var(--note-list-w) minmax(0, 1fr);
+    }
+
+    .note-workspace[data-rail="collapsed"] #note-rail .note-rail__label,
+    .note-workspace[data-rail="collapsed"] #note-rail .note-rail__heading,
+    .note-workspace[data-rail="collapsed"] #note-rail .note-rail__count {
+        display: none;
+    }
+}
+
+/* ------------------------------------------------------------------ motion (§13.5.8) */
+@media (prefers-reduced-motion: reduce) {
+    #note-drawer,
+    #note-menu-sheet,
+    .offcanvas,
+    .modal,
+    .modal-dialog,
+    .note-toast,
+    .note-companion-bubble,
+    .note-proposal {
+        transition: none !important;
+        animation: none !important;
+    }
+}
