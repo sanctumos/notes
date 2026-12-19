@@ -1,0 +1,46 @@
+/*
+ * Sanctum companion shell - chat styles, adapted for embedding in Sanctum Notes.
+ * Upstream: sanctum-companion-shell (AGPL-3.0-or-later), see PROVENANCE.txt.
+ * Adaptation: no global html/body/* rules, the palette is scoped to .companion-shell and maps onto the active
+ * Notes skin tokens (--note-*), so it follows all four skins. Pure static CSS, zero external requests.
+ */
+.companion-shell {
+  --c-bg: var(--note-bg-input, #fff);
+  --c-surface: var(--note-bg-surface, #f6f6f6);
+  --c-text: var(--note-text-primary, #111);
+  --c-muted: var(--note-text-muted, #666);
+  --c-accent: var(--note-accent, #0047ff);
+  --c-on-accent: var(--note-on-accent, #fff);
+  --c-border: var(--note-border-subtle, #ddd);
+  --c-user: var(--note-accent-soft, #e6ecff);
+  --c-assistant: var(--note-bg-soft, #f0f0f0);
+  display: flex; flex-direction: column; min-height: 0; height: 100%;
+  color: var(--c-text); box-sizing: border-box;
+}
+.companion-shell *, .companion-shell *::before, .companion-shell *::after { box-sizing: inherit; }
+.companion-shell .sanctum-hidden { display: none !important; }
+.companion-shell--page { height: calc(100vh - 7.5rem); min-height: 22rem; border: 1px solid var(--c-border); border-radius: var(--note-radius, 8px); background: var(--c-bg); max-width: 56rem; margin: 1rem auto; }
+.companion-shell--drawer { height: 100%; }
+.companion-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem 1rem; border-bottom: 1px solid var(--c-border); background: var(--c-surface); }
+.companion-toolbar button { border: 1px solid var(--c-border); background: transparent; color: var(--c-text); border-radius: 8px; min-height: 32px; padding: 0 .75rem; cursor: pointer; font: inherit; font-size: .85rem; }
+.companion-brand { font-weight: 700; letter-spacing: .02em; }
+.companion-status { min-height: 1.25rem; padding: .35rem 1rem; color: var(--c-muted); font-size: .85rem; }
+.companion-status.is-offline { color: var(--note-danger, #b00020); font-weight: 600; }
+.companion-status.is-busy { color: var(--c-accent); }
+.companion-messages { flex: 1; overflow: auto; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; min-height: 0; }
+.companion-msg { max-width: 92%; padding: .65rem .85rem; border-radius: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.companion-msg--user { align-self: flex-end; background: var(--c-user); }
+.companion-msg--assistant { align-self: flex-start; background: var(--c-assistant); }
+.companion-msg--system { align-self: center; color: var(--c-muted); font-size: .9rem; background: transparent; }
+.companion-msg-body p { margin: 0 0 .5rem; }
+.companion-msg-body p:last-child { margin-bottom: 0; }
+.companion-msg-body pre, .companion-msg-body code { font-family: var(--note-mono, monospace); background: var(--note-code-bg, rgba(0,0,0,.06)); border-radius: 4px; }
+.companion-msg-body pre { padding: .5rem .65rem; overflow: auto; }
+.companion-msg-chip { display: inline-block; margin-top: .35rem; padding: 1px .5rem; border: 1px solid var(--c-border); border-radius: 999px; font-size: .75rem; color: var(--c-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.companion-composer { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--c-border); background: var(--c-surface); }
+.companion-composer textarea { flex: 1; resize: none; min-height: 44px; max-height: 160px; border-radius: 10px; border: 1px solid var(--note-control-border, var(--c-border)); background: var(--c-bg); color: var(--c-text); padding: .65rem .75rem; font: inherit; }
+.companion-composer > button[type="submit"] { min-width: 44px; min-height: 44px; border-radius: 10px; border: 0; background: var(--c-accent); color: var(--c-on-accent); font-weight: 600; cursor: pointer; padding: 0 1rem; }
+.companion-composer > button[type="submit"]:disabled { opacity: .45; cursor: not-allowed; }
+.companion-context { flex: 0 0 100%; font-size: .8rem; color: var(--c-muted); }
+.companion-context label { display: inline-flex; align-items: center; gap: .35rem; }
+.companion-offline { padding: 1rem; color: var(--c-muted); }

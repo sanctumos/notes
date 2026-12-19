@@ -1,0 +1,10 @@
+Vendored from sanctum-companion-shell (Decision Science Corp, AGPL-3.0-or-later; upstream excerpts keep their
+original notices - see that repository's NOTICE.md).
+
+Copied unchanged:  js/chat/markdown.js, js/chat/message-view.js, js/core/lifecycle.js, js/core/state-store.js,
+                   js/security/url-policy.js
+Adapted:           css/companion.css (global html/body rules removed; palette scoped to .companion-shell and
+                   mapped to the Notes skin tokens)
+Not vendored:      the Ask Q specific shell/bootstrap/canvas/chrome modules (they speak the q-bridge `?action=`
+                   protocol). Notes talks to /companion-bridge/api/v1/*.php through /assets/js/companion-boot.js.
+No CDN, no build step, no external requests.
