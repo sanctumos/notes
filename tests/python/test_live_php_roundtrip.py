@@ -268,14 +268,28 @@ def test_smcp_plugin_against_live_server(server, admin, agent, monkeypatch):
     assert plugin.call_tool("notes__inbox-count", {})["pending_count"] >= 1
     # a tool outside the profile never reaches the server
     assert plugin.call_tool("notes__update-note", {"id": 1})["error_type"] == "tool_not_in_profile"
-    # ...and the server independently enforces the policy: an inbox_capture agent may not publish a share link,
-    # even when the tool is exposed to it (notes_admin profile here simulates a mis-configured exposure).
-    own = agent["client"].create_note("Agent note", "mine")["note"]  # type: ignore[union-attr]
-    with pytest.raises(NotesPolicyDeniedError) as ei:
-        agent["client"].share_note(own["id"])  # type: ignore[union-attr]
-    assert ei.value.code == "policy.requires_proposal" or ei.value.code.startswith("policy.")
-    r = plugin.call_tool("notes__share-note", {"note_id": own["id"]}, profile="notes_admin")
-    assert r["error_type"] == "policy_denied" and r["code"].startswith("policy.")
+    # ...and the server independently enforces the policy on EVERY core endpoint:
+    # an inbox_capture agent is denied direct create_note even under notes_admin profile!
+    with pytest.raises(NotesPolicyDeniedError) as ei_create:
+        agent["client"].create_note("Blocked note", "nope")  # type: ignore[union-attr]
+    assert ei_create.value.code == "policy.requires_proposal"
+    r_create = plugin.call_tool("notes__create-note", {"title": "Blocked"}, profile="notes_admin")
+    assert r_create["error_type"] == "policy_denied" and r_create["code"] == "policy.requires_proposal"
+
+    # Raising policy to append_and_create allows create_note, while update_note and share_note remain denied.
+    admin.set_agent_policy(agent["id"], "append_and_create")
+    try:
+        own = agent["client"].create_note("Agent note", "mine")["note"]  # type: ignore[union-attr]
+        with pytest.raises(NotesPolicyDeniedError) as ei_upd:
+            agent["client"].update_note(own["id"], title="Overwrite")  # type: ignore[union-attr]
+        assert ei_upd.value.code == "policy.requires_proposal"
+        with pytest.raises(NotesPolicyDeniedError) as ei:
+            agent["client"].share_note(own["id"])  # type: ignore[union-attr]
+        assert ei.value.code.startswith("policy.")
+        r = plugin.call_tool("notes__share-note", {"note_id": own["id"]}, profile="notes_admin")
+        assert r["error_type"] == "policy_denied" and r["code"].startswith("policy.")
+    finally:
+        admin.set_agent_policy(agent["id"], "inbox_capture")
 
 
 def test_php_server_is_cleaned_up():
