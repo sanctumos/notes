@@ -2,6 +2,8 @@
 
 PHP 8.3 + SQLite (WAL, FTS5), no framework, no runtime Composer dependencies. Flat `public/api/*.php` endpoints share a thin layer in `public/includes/`. The Python SDK and SMCP plugin are pure standard library.
 
+Operator walkthrough: [user-guide.md](user-guide.md). Code is [AGPL-3.0-or-later](../LICENSE); docs and screenshots are [CC BY-SA 4.0](../LICENSE-DOCS).
+
 ```
 public/
   api/*.php                   one file per endpoint (method check → auth → domain call → envelope)
